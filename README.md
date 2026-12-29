@@ -19,19 +19,13 @@
 
 ---
 
-<h1 align="center">项目停止维护公告</h1>
+## 关于本分支
 
-<p align="center"><strong>停止更新日期：2026 年 12 月 25 日</strong></p>
+- 原项目 [petitplanet-resource-map](https://github.com/WeskNissenFOX/petitplanet-resource-map) 已于 **2026-12-25 停止维护**（[原公告](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/tag/stop-maintenance-2026-12-25)）。
+- **本分支由 Neko520nya 继续维护**：保留上游 v1.1.2 的功能，做标识清理与每日随机构建。
+- 风险提示：第三方工具可能违反游戏用户协议或触发反作弊，风险自担。
 
-> 项目由独立开发者维护。随着游戏版本与反作弊机制持续更新，单次适配所需的时间、测试与风险成本不断上升；同时，2026 年 12 月 24 日的采集记录中出现了与读取本地第三方程序文件有关的现象，我已将脱敏采集结果与协议条款对照整理为[技术报告](https://github.com/neko520nya/neko-map/releases/tag/stop-maintenance-2026-12-25)。基于维护成本与该现象带来的风险考量，项目维护者决定停止本项目的后续更新与维护。
->
-> 开源仓库继续开放，供学习与研究；不再发布新的安装包或删减源码包。既有 Release 附件及历史更新记录仅作归档保留，不再提供维护支持。
->
-> 在当前反作弊环境下，使用第三方工具存在高风险，无论视觉、图色、读取或宏功能。请各位玩家珍惜个人账号，遵守游戏协议。
->
-> 已使用、正在使用或继续使用本项目的用户，应自行评估并承担相关风险；由此产生的一切损失与法律责任，项目维护者不承担责任。
-
-# Neko地图（已停止维护）
+# Neko地图
 
 [![Stars](https://img.shields.io/github/stars/neko520nya/neko-map?style=flat-square&label=Stars&color=blue)](https://github.com/neko520nya/neko-map/stargazers)
 [![Forks](https://img.shields.io/github/forks/neko520nya/neko-map?style=flat-square&label=Forks)](https://github.com/neko520nya/neko-map/forks)
@@ -45,14 +39,13 @@
 
 ## 项目状态
 
-- 本项目已停止后续更新与其他维护。
-- 不再发布新的安装包或删减源码包。
-- 既有 Release 附件及更新记录仅作历史归档保留，不再提供维护支持。
-- 仓库继续开放，供学习研究；不再保证可构建、可运行或适配后续游戏版本。
+- 原项目已停止维护；本分支由 Neko520nya 继续维护，只做特征清理与每日随机构建。
+- 下载：每日随机构建（见上方链接，文件名固定、内容每天覆盖）。
+- 功能基于上游 v1.1.2，不保证适配后续游戏版本。
 
 ## 历史更新公告
 
-历代版本的更新公告、修复说明与 Release 记录在 [GitHub Releases](https://github.com/neko520nya/neko-map/releases) 中继续保留，不因停止维护而删除。历史附件仅作归档留存。
+本分支的 [GitHub Releases](https://github.com/neko520nya/neko-map/releases) 只保留每日随机构建（nightly）。
 
 ## 重要风险提示
 
@@ -92,11 +85,11 @@
 - 塔法营地按中心广场模型渲染，且不可选中
 - 本地缓存和资源占用优化
 
-## 停止维护时的已知问题
+## 已知问题
 
-- 部分平湖/河格在特殊高差处仍可能显示竖直水面；相关水面修复已回退，项目已停止维护，该问题未修复。
+- 部分平湖/河格在特殊高差处仍可能显示竖直水面；相关水面修复已回退，该问题未修复。
 - 未放置 `icons/` 时，部分原生图标不可用，将回退到矢量图形或空图标。
-- 游戏更新后部分字段、资源名或图标映射可能失效；项目已停止维护，不再适配后续游戏版本。
+- 游戏更新后部分字段、资源名或图标映射可能失效，不再适配后续游戏版本。
 - 本工具不保证所有游戏版本都可用，请先查看风险提示。
 
 ## 授权与素材
