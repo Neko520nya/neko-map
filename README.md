@@ -1,28 +1,25 @@
-# Neko地图 · 非官方分支（每日随机构建）
+# Neko地图 · 非官方分支
 
 > [!IMPORTANT]
-> **这是非官方分支（fork），不是原版。** 原项目已于 2026-12-25 停止维护；本分支由 Neko520nya 继续维护，仅做特征清理与随机构建。
+> **这是非官方分支（fork），不是原版。** 原项目已于 2026-12-25 停止维护；本分支由 Neko520nya 继续维护。
 >
-> 相对上游的改动（全部开源可查）：
+> 相对上游的改动：
 >
-> - 重命名工具标识：PetitPlanetMap → NekoMap、星布谷地资源地图 → Neko地图、PetitPlanet-Resource-Map → Neko-Map 等（游戏名 `PetitPlanet` 保持不变）；
-> - 更新检查域名改为本分支的占位域名（原作者域名已不归本分支控制）；
-> - 启动器图标还原为原版图标；
-> - 新增每天一次的随机构建：每次生成随机种子写入启动器程序集版本，并给启动器 exe 追加随机数据，使每次产物的哈希、大小都不同。
+> - 启动时的警告弹窗改为**仅首次启动弹出**（之后可在「设置 → 使用公告 → 查看」里再看）；
+> - 启动器「设置 → 允许局域网访问」新增开关：默认关闭（仅本机 `127.0.0.1`），开启后监听 `0.0.0.0:8791`，同一局域网设备可用浏览器打开地图。
 >
-> **下载（每日随机构建，文件名固定、内容每天覆盖）**
+> **下载（每日构建，文件名固定、内容每天覆盖）**
 >
-> - 完整包：[Neko-Map-nightly-windows-x64.zip](https://github.com/neko520nya/neko-map/releases/download/nightly/Neko-Map-nightly-windows-x64.zip)
-> - 快照版：[Neko-Map-nightly-snapshot.zip](https://github.com/neko520nya/neko-map/releases/download/nightly/Neko-Map-nightly-snapshot.zip)
+> - 完整包（含完整图标资源）：[Neko-Map-nightly-windows-x64.zip](https://github.com/neko520nya/neko-map/releases/download/nightly/Neko-Map-nightly-windows-x64.zip)
 >
-> **不保证防封。** 随机构建只降低静态特征被直接匹配的可能，无法保证游戏侧不检测、不封号；使用风险由使用者自行承担。
+> **不保证防封。** 无法保证游戏侧不检测、不封号；使用风险由使用者自行承担。
 
 ---
 
 ## 关于本分支
 
 - 原项目 [petitplanet-resource-map](https://github.com/WeskNissenFOX/petitplanet-resource-map) 已于 **2026-12-25 停止维护**（[原公告](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/tag/stop-maintenance-2026-12-25)）。
-- **本分支由 Neko520nya 继续维护**：保留上游 v1.1.2 的功能，做标识清理与每日随机构建。
+- **本分支由 Neko520nya 继续维护**。
 - 风险提示：第三方工具可能违反游戏用户协议或触发反作弊，风险自担。
 
 # Neko地图
@@ -39,13 +36,13 @@
 
 ## 项目状态
 
-- 原项目已停止维护；本分支由 Neko520nya 继续维护，只做特征清理与每日随机构建。
-- 下载：每日随机构建（见上方链接，文件名固定、内容每天覆盖）。
+- 原项目已停止维护；本分支由 Neko520nya 继续维护。
+- 下载：每日构建（见上方链接，文件名固定、内容每天覆盖）。
 - 功能基于上游 v1.1.2，不保证适配后续游戏版本。
 
 ## 历史更新公告
 
-本分支的 [GitHub Releases](https://github.com/neko520nya/neko-map/releases) 只保留每日随机构建（nightly）。
+本分支的 [GitHub Releases](https://github.com/neko520nya/neko-map/releases) 只保留每日构建（nightly）。
 
 ## 重要风险提示
 
