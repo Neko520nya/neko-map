@@ -1,3 +1,24 @@
+# Neko地图 · 非官方分支（每日随机构建）
+
+> [!IMPORTANT]
+> **这是非官方分支（fork），不是原版。** 原项目已于 2026-12-25 停止维护；本分支由 Neko520nya 继续维护，仅做特征清理与随机构建。
+>
+> 相对上游的改动（全部开源可查）：
+>
+> - 重命名工具标识：PetitPlanetMap → NekoMap、星布谷地资源地图 → Neko地图、PetitPlanet-Resource-Map → Neko-Map 等（游戏名 `PetitPlanet` 保持不变）；
+> - 更新检查域名改为本分支的占位域名（原作者域名已不归本分支控制）；
+> - 启动器图标还原为原版图标；
+> - 新增每天一次的随机构建：每次生成随机种子写入启动器程序集版本，并给启动器 exe 追加随机数据，使每次产物的哈希、大小都不同。
+>
+> **下载（每日随机构建，文件名固定、内容每天覆盖）**
+>
+> - 完整包：[Neko-Map-nightly-windows-x64.zip](https://github.com/neko520nya/neko-map/releases/download/nightly/Neko-Map-nightly-windows-x64.zip)
+> - 快照版：[Neko-Map-nightly-snapshot.zip](https://github.com/neko520nya/neko-map/releases/download/nightly/Neko-Map-nightly-snapshot.zip)
+>
+> **不保证防封。** 随机构建只降低静态特征被直接匹配的可能，无法保证游戏侧不检测、不封号；使用风险由使用者自行承担。
+
+---
+
 <h1 align="center">项目停止维护公告</h1>
 
 <p align="center"><strong>停止更新日期：2026 年 12 月 25 日</strong></p>

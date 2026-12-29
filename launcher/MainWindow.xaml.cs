@@ -638,7 +638,13 @@ namespace NekoMapLauncher
                 }
             }
             UpdateThemeButton();
-            ShowAnnouncement();
+            // 启动公告只弹一次；之后可在设置里手动重新查看。
+            if (!LauncherSettings.AnnouncementAcknowledged)
+            {
+                ShowAnnouncement();
+                LauncherSettings.AnnouncementAcknowledged = true;
+                LauncherSettings.Save();
+            }
             await Task.Delay(600);
             _ = CheckForUpdatesAsync(silent: true);
         }

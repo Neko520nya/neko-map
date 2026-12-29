@@ -1,11 +1,8 @@
 # Runtime and release assets must NOT be committed
 runtime/
-icons/
-map-assets/
 dist/
 
-# Per-account capture/state data
-state/
+# icons/ map-assets/ state/ 为构建必需素材，已纳入仓库（CI 随机构建需要）
 
 # Local launcher build output
 launcher/bin/

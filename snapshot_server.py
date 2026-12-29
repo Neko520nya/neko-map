@@ -13,6 +13,9 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import glob
+import ipaddress
+import socket
+from urllib.parse import urlsplit
 import field_audit
 import capture_diagnostics as diag
 
@@ -888,20 +891,66 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError, TypeError):
             self._file(TERRAIN, "application/json; charset=utf-8")
 
-    def _allowed_hosts(self):
-        port = int(self.server.server_address[1])
-        return {f"127.0.0.1:{port}", f"localhost:{port}", "127.0.0.1", "localhost"}
+    def _lan_enabled(self):
+        """监听地址为 0.0.0.0/:: 时视为开启了局域网访问。"""
+        host = (self.server.server_address[0] or "").strip()
+        return host in ("", "0.0.0.0", "::")
+
+    def _allowed_host_names(self):
+        """本机回环；开启局域网监听时再加上本机主机名与网卡地址。"""
+        names = {"127.0.0.1", "localhost", "::1"}
+        if not self._lan_enabled():
+            return names
+        try:
+            names.add(socket.gethostname().strip().lower())
+        except OSError:
+            pass
+        try:
+            for info in socket.getaddrinfo(socket.gethostname(), None):
+                names.add(str(info[4][0]).strip("[]").lower())
+        except OSError:
+            pass
+        return names
+
+    def _host_name_allowed(self, name):
+        name = (name or "").strip().strip("[]").lower()
+        if not name:
+            return False
+        if name in self._allowed_host_names():
+            return True
+        if not self._lan_enabled():
+            return False
+        if name.endswith(".local"):
+            return True
+        try:
+            addr = ipaddress.ip_address(name.split("%", 1)[0])
+        except ValueError:
+            return False
+        return addr.is_private or addr.is_link_local
 
     def _host_ok(self):
         host = (self.headers.get("Host") or "").strip().lower()
-        return host in self._allowed_hosts()
+        if not host:
+            return False
+        if host.startswith("["):
+            name = host[1:].partition("]")[0]
+        else:
+            name = host.partition(":")[0]
+        return self._host_name_allowed(name)
 
     def _origin_ok(self):
         origin = (self.headers.get("Origin") or "").strip().lower()
         if not origin:
             return True
         port = int(self.server.server_address[1])
-        return origin in {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
+        try:
+            parsed = urlsplit(origin)
+            origin_port = parsed.port
+        except ValueError:
+            return False
+        if parsed.scheme != "http" or origin_port != port:
+            return False
+        return self._host_name_allowed(parsed.hostname)
 
     def _local_write_ok(self):
         # A custom header forces a CORS preflight for cross-origin browser JS;

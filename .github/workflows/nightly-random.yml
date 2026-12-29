@@ -1,0 +1,146 @@
+name: Nightly Random Build (Windows x64)
+
+# 每天一次「完全随机」构建：
+# - 每次生成随机种子，写入启动器 AssemblyInformationalVersion（随机构建标识）；
+# - 编译出的启动器 exe 追加随机长度的随机数据，使每次产物的字节、哈希、大小都不同；
+# - 产出完整包与快照包，挂到滚动 prerelease（tag: nightly），主页下载指向该 tag。
+on:
+  schedule:
+    - cron: '0 18 * * *' # UTC 18:00 = 北京时间 02:00
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: '随机种子（留空则每次自动生成）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-random-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    outputs:
+      seed: ${{ steps.seed.outputs.seed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Generate random seed
+        id: seed
+        shell: pwsh
+        run: |
+          $seed = '${{ inputs.seed }}'
+          if (-not $seed) {
+            $bytes = New-Object byte[] 16
+            [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+            $seed = -join ($bytes | ForEach-Object { $_.ToString('x2') })
+          }
+          "seed=$seed" >> $env:GITHUB_OUTPUT
+          Write-Host "Build seed: $seed"
+
+      - uses: actions/setup-python@v6
+        id: python
+        with:
+          python-version: '3.14'
+      - name: Install packaging dependencies
+        run: python -m pip install --disable-pip-version-check numpy pillow
+
+      - name: Build launcher (net48 WPF)
+        shell: pwsh
+        env:
+          SEED: ${{ steps.seed.outputs.seed }}
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path -LiteralPath $vswhere)) { throw "vswhere.exe not found" }
+          $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw "MSBuild not found" }
+          Write-Host "MSBuild: $msbuild"
+          & $msbuild launcher\NekoMapLauncher.csproj /p:Configuration=Release "/p:InformationalVersion=1.1.2+build.$env:SEED" /nologo /v:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Launcher build failed" }
+
+      - name: Randomize compiled executable
+        shell: pwsh
+        run: |
+          $exe = 'launcher/bin/Release/net48/NekoMapLauncher.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw "Missing launcher executable: $exe" }
+          $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+          $lenBytes = New-Object byte[] 4
+          $rng.GetBytes($lenBytes)
+          $length = 256 + ([BitConverter]::ToUInt32($lenBytes, 0) % 3840)
+          $pad = New-Object byte[] $length
+          $rng.GetBytes($pad)
+          $stream = [System.IO.File]::Open($exe, 'Append', 'Write')
+          try { $stream.Write($pad, 0, $pad.Length) } finally { $stream.Dispose() }
+          Write-Host ("Randomized {0}: +{1} bytes" -f $exe, $length)
+
+      - name: Build release packages
+        shell: pwsh
+        run: |
+          $env:PP_BUILD_PYTHON = (Split-Path -Parent '${{ steps.python.outputs.python-path }}')
+          Write-Host "PP_BUILD_PYTHON=$env:PP_BUILD_PYTHON"
+          python build_full_release.py
+          if ($LASTEXITCODE -ne 0) { throw 'Full package build failed' }
+          python build_snapshot_release.py
+          if ($LASTEXITCODE -ne 0) { throw 'Snapshot package build failed' }
+          Get-ChildItem dist -File | Select-Object Name, Length
+
+      - name: Rename artifacts for the nightly channel
+        shell: pwsh
+        run: |
+          $full = Get-ChildItem -Path dist -Filter 'Neko-Map-v*-windows-x64.zip' | Select-Object -First 1
+          $snap = Get-ChildItem -Path dist -Filter 'Neko地图-快照版.zip' | Select-Object -First 1
+          if (-not $full -or -not $snap) { throw 'Missing packaged artifacts' }
+          Move-Item -LiteralPath $full.FullName -Destination (Join-Path $full.DirectoryName 'Neko-Map-nightly-windows-x64.zip') -Force
+          Move-Item -LiteralPath $snap.FullName -Destination (Join-Path $snap.DirectoryName 'Neko-Map-nightly-snapshot.zip') -Force
+          Get-ChildItem dist -File | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Neko-Map-Windows-x64-nightly
+          path: |
+            dist/Neko-Map-nightly-windows-x64.zip
+            dist/Neko-Map-nightly-snapshot.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: Neko-Map-Windows-x64-nightly
+          path: dist
+      - name: Publish to the rolling nightly release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SEED="${{ needs.build.outputs.seed }}"
+          NOTES="每日随机构建（Windows x64）。
+
+          - 构建时间（UTC）：$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          - 随机种子：${SEED}
+          - 该构建每次产出的二进制哈希都不同，用于降低静态特征被直接匹配的可能。
+          - 非官方分支产物，不保证不被封号，使用风险自担。
+
+          文件名固定，内容每天覆盖；历史构建请看 Actions 的 artifact（保留 30 天）。"
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --title "每日随机构建（nightly）" --notes "$NOTES" --prerelease
+          else
+            gh release create nightly --title "每日随机构建（nightly）" --notes "$NOTES" --prerelease --latest=false
+          fi
+          gh release upload nightly \
+            dist/Neko-Map-nightly-windows-x64.zip \
+            dist/Neko-Map-nightly-snapshot.zip \
+            --clobber
