@@ -62,7 +62,7 @@ jobs:
           $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
           if (-not $msbuild) { throw "MSBuild not found" }
           Write-Host "MSBuild: $msbuild"
-          & $msbuild launcher\NekoMapLauncher.csproj /p:Configuration=Release "/p:InformationalVersion=1.1.2+build.$env:SEED" /nologo /v:minimal
+          & $msbuild launcher\NekoMapLauncher.csproj /restore /p:Configuration=Release "/p:InformationalVersion=1.1.2+build.$env:SEED" /nologo /v:minimal
           if ($LASTEXITCODE -ne 0) { throw "Launcher build failed" }
 
       - name: Randomize compiled executable
