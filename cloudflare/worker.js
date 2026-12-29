@@ -1,5 +1,5 @@
-const OWNER = "WeskNissenFOX";
-const REPO = "petitplanet-resource-map";
+const OWNER = "neko520nya";
+const REPO = "neko-map";
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main`;
 const MANIFEST = `${RAW}/update.json`;
 // Prefer the README GitHub displays; fall back to the snapshot doc currently
@@ -7,7 +7,7 @@ const MANIFEST = `${RAW}/update.json`;
 const READMES = [`${RAW}/README.md`, `${RAW}/README_snapshot.md`];
 
 function stripPrefix(pathname) {
-  return pathname.startsWith("/petitplanet/") ? pathname.slice("/petitplanet".length) : pathname;
+  return pathname.startsWith("/neko-map/") ? pathname.slice("/petitplanet".length) : pathname;
 }
 
 function extractLanzou(text) {

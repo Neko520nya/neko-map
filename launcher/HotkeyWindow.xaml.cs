@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class HotkeyWindow : Window
     {

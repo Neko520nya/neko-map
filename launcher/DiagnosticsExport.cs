@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     /// <summary>
     /// One-click diagnostic export for support. It is deliberately read-only:
@@ -115,8 +115,8 @@ namespace ResourceMapLauncher
             void W(string line = "") => sb.AppendLine(line);
 
             W("============================================================");
-            W(" 星布谷地资源地图 · 完整运行日志");
-            W(" PetitPlanet Resource Map - Diagnostic Report");
+            W(" Neko地图 · 完整运行日志");
+            W(" Neko Map - Diagnostic Report");
             W("============================================================");
             W($"生成时间: {DateTime.Now:yyyy-MM-dd HH:mm:ss zzz}");
             W($"程序目录: {root}");

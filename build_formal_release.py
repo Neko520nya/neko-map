@@ -14,9 +14,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'formal' / 'v1.1.2' / 'PetitPlanet-Resource-Map-v1.1.2-source'
-ZIP = ROOT / 'formal' / 'v1.1.2' / 'PetitPlanet-Resource-Map-v1.1.2-source.zip'
-RUNTIME_SITE = ROOT / 'dist' / '星布谷地资源地图-快照版' / 'runtime' / 'Lib' / 'site-packages'
+OUT = ROOT / 'formal' / 'v1.1.2' / 'Neko-Map-v1.1.2-source'
+ZIP = ROOT / 'formal' / 'v1.1.2' / 'Neko-Map-v1.1.2-source.zip'
+RUNTIME_SITE = ROOT / 'dist' / 'Neko地图-快照版' / 'runtime' / 'Lib' / 'site-packages'
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -93,7 +93,7 @@ with zipfile.ZipFile(ZIP) as z:
     bad = [n for n in names if n.lower().endswith(('.exe', '.html', '.htm'))]
     if bad:
         raise SystemExit('formal package must not contain exe/html: ' + ', '.join(sorted(bad)[:20]))
-    if any(n == 'PetitPlanetMap.exe' or n == 'runtime/python.exe' for n in names):
+    if any(n == 'NekoMap.exe' or n == 'runtime/python.exe' for n in names):
         raise SystemExit('formal package must not contain launcher/runtime')
     if any(n.startswith('launcher/') for n in names):
         raise SystemExit('formal package must not contain launcher source')

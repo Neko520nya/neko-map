@@ -13,9 +13,9 @@
 只需要一个 Worker，提供：
 
 ```text
-https://dl.840746612.xyz/update.json
+https://dl.neko520nya.invalid/update.json
 或
-https://840746612.xyz/petitplanet/update.json
+https://neko520nya.invalid/neko-map/update.json
 ```
 
 Worker 从 GitHub raw 读取仓库根目录 `update.json`，再从 GitHub README 提取蓝奏云链接和密码，合并进返回的 JSON；不修改 `download_url`，不处理 ZIP 请求。
@@ -32,7 +32,7 @@ README 取值顺序：
 - push 后等 Worker 缓存过期（约 5 分钟）；
 - 旧版 1.0.3 会继续通过同一个 Cloudflare 地址收到 1.0.4 的更新信息，并从 README 拿到新的蓝奏云链接。
 
-`update.json` 里的 `lanzou_url` / `lanzou_password` 现在只是 README 缺失时的兜底；将来可以留空或保留旧值，Worker 会用 README 覆盖。`cloudflare/petitplanet/update.json` 也不再需要为 Worker 单独维护。
+`update.json` 里的 `lanzou_url` / `lanzou_password` 现在只是 README 缺失时的兜底；将来可以留空或保留旧值，Worker 会用 README 覆盖。`cloudflare/neko-map/update.json` 也不再需要为 Worker 单独维护。
 
 ## 第 1 步：准备根目录 update.json
 
@@ -41,7 +41,7 @@ README 取值顺序：
 3. 把 v1.0.4 蓝奏云链接和密码放进 `README.md`（或当前的 `README_snapshot.md`）；
 4. commit + push 到 `main`。Worker 会读取 update.json 和 README，并合并 Lanzou 字段。
 
-`cloudflare/petitplanet/update.json` 是同样内容，可供将来用静态托管/R2 只托管清单时使用；现在 Worker 方案不需要上传它。
+`cloudflare/neko-map/update.json` 是同样内容，可供将来用静态托管/R2 只托管清单时使用；现在 Worker 方案不需要上传它。
 
 ## 第 2 步：创建 Worker
 
@@ -56,20 +56,20 @@ README 取值顺序：
 推荐绑定子域名：
 
 1. Worker → Settings → Domains & Routes → Add → Custom Domain；
-2. 填 `dl.840746612.xyz`；
+2. 填 `dl.neko520nya.invalid`；
 3. 等状态 Active；
-4. 测试 `https://dl.840746612.xyz/update.json`。
+4. 测试 `https://dl.neko520nya.invalid/update.json`。
 
 也可以用根域名路由：
 
 - Worker → Settings → Triggers → Routes → Add route；
-- 路由 `840746612.xyz/petitplanet/*`；
+- 路由 `neko520nya.invalid/neko-map/*`；
 - 如果提示 DNS 记录不存在，给 `@` 添加一条已代理的占位 A 记录（例如 `192.0.2.1`，橙色云）。
 
 ## 第 4 步：验证
 
 ```powershell
-Invoke-WebRequest https://dl.840746612.xyz/update.json -UseBasicParsing
+Invoke-WebRequest https://dl.neko520nya.invalid/update.json -UseBasicParsing
 ```
 
 应返回 JSON，`version` 为 `v1.0.4`，`download_url` 是 GitHub Release ZIP。
@@ -79,8 +79,8 @@ Invoke-WebRequest https://dl.840746612.xyz/update.json -UseBasicParsing
 ## 启动器检查顺序
 
 1. `PP_UPDATE_MANIFEST_URL` 自定义测试覆盖；
-2. `https://840746612.xyz/petitplanet/update.json`；
-3. `https://dl.840746612.xyz/update.json`；
+2. `https://neko520nya.invalid/neko-map/update.json`；
+3. `https://dl.neko520nya.invalid/update.json`；
 4. jsDelivr；
 5. Fastly；
 6. GitHub raw；

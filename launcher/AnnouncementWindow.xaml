@@ -1,7 +1,7 @@
-<Window x:Class="ResourceMapLauncher.AnnouncementWindow"
+<Window x:Class="NekoMapLauncher.AnnouncementWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="使用公告 · 星布谷地资源地图 v1.1.2" Width="640" Height="700"
+        Title="使用公告 · Neko地图 v1.1.2" Width="640" Height="700"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Icon="pack://application:,,,/Assets/app_icon.png"
@@ -130,7 +130,7 @@
 
           <Border CornerRadius="12" Background="{DynamicResource B_F7EFDF}" BorderBrush="{DynamicResource E_DCC5A0}" BorderThickness="1" Padding="11,9" Margin="0,0,0,12">
             <TextBlock FontSize="12" Foreground="{DynamicResource T_5C4930}">
-              <Run Text="源码地址："/><Run Text="https://github.com/WeskNissenFOX/petitplanet-resource-map" Foreground="{DynamicResource T_356F52}" FontWeight="Bold"/>
+              <Run Text="源码地址："/><Run Text="https://github.com/neko520nya/neko-map" Foreground="{DynamicResource T_356F52}" FontWeight="Bold"/>
             </TextBlock>
           </Border>
 
@@ -160,7 +160,7 @@
             <Run FontWeight="Bold" Foreground="{DynamicResource T_4A3823}" Text="运行条件："/><Run Text="Windows 10/11 64 位；游戏已启动并进入岛屿世界；游戏更新后内存偏移可能失效。"/>
           </TextBlock>
           <TextBlock FontSize="12" Foreground="{DynamicResource T_6F5A3D}" LineHeight="19" TextWrapping="Wrap" Margin="0,0,0,6">
-            <Run FontWeight="Bold" Foreground="{DynamicResource T_4A3823}" Text="本地运行："/><Run Text="地图抓取服务仅监听 127.0.0.1；启动器会访问 GitHub Releases 检查更新，不上传本地抓取数据；点击下载链接会由浏览器访问外部网站。"/>
+            <Run FontWeight="Bold" Foreground="{DynamicResource T_4A3823}" Text="本地运行："/><Run Text="地图抓取服务默认仅监听 127.0.0.1，可在启动器设置中开启局域网访问；启动器会访问 GitHub Releases 检查更新，不上传本地抓取数据；点击下载链接会由浏览器访问外部网站。"/>
           </TextBlock>
           <TextBlock FontSize="12" Foreground="{DynamicResource T_6F5A3D}" LineHeight="19" TextWrapping="Wrap" Margin="0,0,0,6">
             <Run FontWeight="Bold" Foreground="{DynamicResource T_4A3823}" Text="外部读取："/><Run Text="通过 Windows PSS 外部快照读取，不注入 DLL、不写游戏内存；"/><Run FontWeight="Bold" Foreground="{DynamicResource T_8B3E2C}" Text="读取游戏进程可能违反游戏服务条款，存在账号或封号风险，请自行评估并承担。"/>

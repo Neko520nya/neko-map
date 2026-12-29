@@ -1,8 +1,8 @@
-<Window x:Class="ResourceMapLauncher.SettingsWindow"
+<Window x:Class="NekoMapLauncher.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="设置 · 星布谷地资源地图"
-        Width="640" Height="560"
+        Title="设置 · Neko地图"
+        Width="640" Height="620"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Icon="pack://application:,,,/Assets/app_icon.png"
@@ -143,6 +143,23 @@
                     <TextBlock Text="修改抓取与持续抓取的全局快捷键" FontSize="10.5" Foreground="{DynamicResource T_8B7454}" Margin="0,3,0,0"/>
                   </StackPanel>
                   <Button Grid.Column="2" Style="{StaticResource ActionStyle}" Content="设置" Click="Hotkey_Click" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+              <Border Style="{StaticResource RowStyle}">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="42"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource B_F1E3C5}" BorderBrush="{DynamicResource E_E3D0AA}" BorderThickness="1" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{DynamicResource T_6F5637}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="11,0,10,0" VerticalAlignment="Center">
+                    <TextBlock Text="允许局域网访问" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource T_3F2E1C}"/>
+                    <TextBlock Text="开启后监听 0.0.0.0:8791，同一局域网设备可打开地图；默认仅本机 127.0.0.1" FontSize="10.5" TextWrapping="Wrap" Foreground="{DynamicResource T_8B7454}" Margin="0,3,0,0"/>
+                  </StackPanel>
+                  <Button x:Name="LanButton" Grid.Column="2" Style="{StaticResource ActionStyle}" Content="已关闭" Click="Lan_Click" VerticalAlignment="Center"/>
                 </Grid>
               </Border>
               <Border Style="{StaticResource RowStyle}">

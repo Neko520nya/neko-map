@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     /// <summary>
     /// Shared light/dark theme for the launcher and all of its windows. The map

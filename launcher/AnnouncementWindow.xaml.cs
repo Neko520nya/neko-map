@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Navigation;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class AnnouncementWindow : Window
     {
@@ -33,7 +33,7 @@ namespace ResourceMapLauncher
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
         private const string AfdianUrl = "https://afdian.com/a/WNF074";
-        private const string GithubUrl = "https://github.com/WeskNissenFOX/petitplanet-resource-map";
+        private const string GithubUrl = "https://github.com/neko520nya/neko-map";
 
         private static void OpenUrl(string url)
         {

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     internal static class CaptureFeedback
     {

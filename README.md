@@ -2,7 +2,7 @@
 
 <p align="center"><strong>停止更新日期：2026 年 12 月 25 日</strong></p>
 
-> 项目由独立开发者维护。随着游戏版本与反作弊机制持续更新，单次适配所需的时间、测试与风险成本不断上升；同时，2026 年 12 月 24 日的采集记录中出现了与读取本地第三方程序文件有关的现象，我已将脱敏采集结果与协议条款对照整理为[技术报告](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/tag/stop-maintenance-2026-12-25)。基于维护成本与该现象带来的风险考量，项目维护者决定停止本项目的后续更新与维护。
+> 项目由独立开发者维护。随着游戏版本与反作弊机制持续更新，单次适配所需的时间、测试与风险成本不断上升；同时，2026 年 12 月 24 日的采集记录中出现了与读取本地第三方程序文件有关的现象，我已将脱敏采集结果与协议条款对照整理为[技术报告](https://github.com/neko520nya/neko-map/releases/tag/stop-maintenance-2026-12-25)。基于维护成本与该现象带来的风险考量，项目维护者决定停止本项目的后续更新与维护。
 >
 > 开源仓库继续开放，供学习与研究；不再发布新的安装包或删减源码包。既有 Release 附件及历史更新记录仅作归档保留，不再提供维护支持。
 >
@@ -10,15 +10,15 @@
 >
 > 已使用、正在使用或继续使用本项目的用户，应自行评估并承担相关风险；由此产生的一切损失与法律责任，项目维护者不承担责任。
 
-# 星布谷地资源地图（已停止维护）
+# Neko地图（已停止维护）
 
-[![Stars](https://img.shields.io/github/stars/WeskNissenFOX/petitplanet-resource-map?style=flat-square&label=Stars&color=blue)](https://github.com/WeskNissenFOX/petitplanet-resource-map/stargazers)
-[![Forks](https://img.shields.io/github/forks/WeskNissenFOX/petitplanet-resource-map?style=flat-square&label=Forks)](https://github.com/WeskNissenFOX/petitplanet-resource-map/forks)
-[![Issues](https://img.shields.io/github/issues/WeskNissenFOX/petitplanet-resource-map?style=flat-square&label=Issues)](https://github.com/WeskNissenFOX/petitplanet-resource-map/issues)
-[![Last commit](https://img.shields.io/github/last-commit/WeskNissenFOX/petitplanet-resource-map/main?style=flat-square&label=Last%20commit)](https://github.com/WeskNissenFOX/petitplanet-resource-map/commits/main)
-[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue?style=flat-square)](https://github.com/WeskNissenFOX/petitplanet-resource-map/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/neko520nya/neko-map?style=flat-square&label=Stars&color=blue)](https://github.com/neko520nya/neko-map/stargazers)
+[![Forks](https://img.shields.io/github/forks/neko520nya/neko-map?style=flat-square&label=Forks)](https://github.com/neko520nya/neko-map/forks)
+[![Issues](https://img.shields.io/github/issues/neko520nya/neko-map?style=flat-square&label=Issues)](https://github.com/neko520nya/neko-map/issues)
+[![Last commit](https://img.shields.io/github/last-commit/neko520nya/neko-map/main?style=flat-square&label=Last%20commit)](https://github.com/neko520nya/neko-map/commits/main)
+[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue?style=flat-square)](https://github.com/neko520nya/neko-map/blob/main/LICENSE)
 
-一个本地运行的星布谷地资源地图：通过 Windows PSS 外部快照读取当前游戏世界，在浏览器里查看地形、3D 模型、植被、矿石、建筑、家具、玩家和其他实体。**不注入 DLL、不写游戏内存、不修改游戏文件。**
+一个本地运行的Neko地图：通过 Windows PSS 外部快照读取当前游戏世界，在浏览器里查看地形、3D 模型、植被、矿石、建筑、家具、玩家和其他实体。**不注入 DLL、不写游戏内存、不修改游戏文件。**
 
 本项目为独立工具，与游戏官方无关联。免费、开源，禁止任何形式的付费售卖或商业分发。
 
@@ -31,7 +31,7 @@
 
 ## 历史更新公告
 
-历代版本的更新公告、修复说明与 Release 记录在 [GitHub Releases](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases) 中继续保留，不因停止维护而删除。历史附件仅作归档留存。
+历代版本的更新公告、修复说明与 Release 记录在 [GitHub Releases](https://github.com/neko520nya/neko-map/releases) 中继续保留，不因停止维护而删除。历史附件仅作归档留存。
 
 ## 重要风险提示
 
@@ -39,13 +39,13 @@
 
 虽然本工具不注入 DLL、不主动写入游戏内存、不修改游戏文件，但仍可能违反游戏用户协议或触发反作弊机制，存在账号封禁风险。目前无法保证使用安全性。
 
-> **第三方自动化工具风险提示（2026 年 12 月 24 日）**：MaaPetit 项目部分用户，与其它自动化项目，因游戏官方对自动化脚本工具的处理而收到警告邮件，与本项目工具无关。但使用前仍需注意，在游玩时使用由第三方开发的软件会对您的账号安全带来风险和影响，请您自行分辨风险。
+> **第三方自动化工具风险提示（2026 年 12 月 24 日）**：同类自动化项目部分用户，与其它自动化项目，因游戏官方对自动化脚本工具的处理而收到警告邮件，与本项目工具无关。但使用前仍需注意，在游玩时使用由第三方开发的软件会对您的账号安全带来风险和影响，请您自行分辨风险。
 
 ## 网络行为与隐私说明
 
 - 本软件只在本地 `127.0.0.1` 提供地图页面和接口，不上传遥测数据，不批量扫描其他进程，也不收集或上传其他进程的代码、结构或特征信息。
 - 启动器只在检查更新时读取固定地址中的 `update.json` 或版本信息：GitHub、jsDelivr、`raw.githubusercontent.com`，以及本项目私有的更新域名。
-- `840746612.xyz` 与 `dl.840746612.xyz` **仅用于云更新通知**：域名由项目作者私人持有，更新清单托管/代理在 Cloudflare 上，目的是让国内用户在无法直连 GitHub 时也能拉取更新信息。该域名只提供更新元数据，不代理 ZIP 下载，也不接收或上传用户本地数据。
+- `neko520nya.invalid` 与 `dl.neko520nya.invalid` **仅用于云更新通知**：域名由项目作者私人持有，更新清单托管/代理在 Cloudflare 上，目的是让国内用户在无法直连 GitHub 时也能拉取更新信息。该域名只提供更新元数据，不代理 ZIP 下载，也不接收或上传用户本地数据。
 - 游戏进程识别仅用于 `PetitPlanet` 的本地 PSS 快照；本软件不会批量枚举或分析其他进程。
 
 ## v1.1.2 更新摘要

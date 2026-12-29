@@ -4,8 +4,8 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'dist' / '星布谷地资源地图-快照版'
-ZIP = ROOT / 'dist' / '星布谷地资源地图-快照版.zip'
+OUT = ROOT / 'dist' / 'Neko地图-快照版'
+ZIP = ROOT / 'dist' / 'Neko地图-快照版.zip'
 if OUT.exists(): shutil.rmtree(OUT)
 if ZIP.exists(): ZIP.unlink()
 (OUT / 'state').mkdir(parents=True)
@@ -136,16 +136,16 @@ if (ROOT / 'RELEASE_NOTES.md').exists():
     OUT.joinpath('RELEASE_NOTES.md').write_text(package_doc((ROOT / 'RELEASE_NOTES.md').read_text(encoding='utf8')), encoding='utf8')
 if os.environ.get('PP_TEST_BUILD') == '1' and (ROOT / 'TEST_BUILD_1.1.2.md').exists():
     shutil.copy2(ROOT / 'TEST_BUILD_1.1.2.md', OUT / 'TEST_BUILD_1.1.2.md')
-launcher_exe = ROOT / 'launcher' / 'bin' / 'Release' / 'net48' / 'ResourceMapLauncher.exe'
+launcher_exe = ROOT / 'launcher' / 'bin' / 'Release' / 'net48' / 'NekoMapLauncher.exe'
 if launcher_exe.exists():
     # The WPF entry executable must have an ASCII filename. On some Windows 11
     # machines a non-ASCII output exe name makes the launcher fail before the
     # main window is created; keep the Chinese filename only as a legacy alias
     # so the 1.0.5 auto-updater can still find and extract it.
-    shutil.copy2(launcher_exe, OUT / 'PetitPlanetMap.exe')
-    shutil.copy2(launcher_exe, OUT / '星布谷地资源地图.exe')
+    shutil.copy2(launcher_exe, OUT / 'NekoMap.exe')
+    shutil.copy2(launcher_exe, OUT / 'Neko地图.exe')
 else:
-    print('warning: launcher not built; run dotnet build launcher/ResourceMapLauncher.csproj -c Release')
+    print('warning: launcher not built; run dotnet build launcher/NekoMapLauncher.csproj -c Release')
 
 
 # --- zip ---
@@ -164,7 +164,7 @@ PACKAGE_REQUIRED = list(CODE) + [
     'runtime/python.exe', 'runtime/Lib/site-packages/PIL/__init__.py',
     'map-assets/models-3d.json', 'icons/manifest.json',
     'state/terrain_names.json',
-    'PetitPlanetMap.exe', '星布谷地资源地图.exe',
+    'NekoMap.exe', 'Neko地图.exe',
 ]
 with zipfile.ZipFile(ZIP) as z:
     names = {n.replace('\\', '/') for n in z.namelist()}

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Windows.Input;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     [DataContract]
     public class HotkeySettings

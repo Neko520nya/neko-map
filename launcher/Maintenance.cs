@@ -2,7 +2,7 @@
 using System.IO;
 using System.Linq;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     /// <summary>
     /// Small, best-effort maintenance run at launcher startup. It removes stale

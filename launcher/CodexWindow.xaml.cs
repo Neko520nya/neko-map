@@ -14,7 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class CodexWindow : Window
     {

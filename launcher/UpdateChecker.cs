@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     [DataContract]
     internal sealed class UpdateManifest
@@ -64,19 +64,19 @@ namespace ResourceMapLauncher
     public static class UpdateChecker
     {
         private const string LatestReleaseApi =
-            "https://api.github.com/repos/WeskNissenFOX/petitplanet-resource-map/releases/latest";
+            "https://api.github.com/repos/neko520nya/neko-map/releases/latest";
         private const string ReleasesAtom =
-            "https://github.com/WeskNissenFOX/petitplanet-resource-map/releases.atom";
+            "https://github.com/neko520nya/neko-map/releases.atom";
         private const string ManifestCloudflare =
-        "https://840746612.xyz/petitplanet/update.json";
+        "https://neko520nya.invalid/neko-map/update.json";
     private const string ManifestCloudflareDl =
-        "https://dl.840746612.xyz/update.json";
+        "https://dl.neko520nya.invalid/update.json";
     private const string ManifestJsDelivr =
-            "https://cdn.jsdelivr.net/gh/WeskNissenFOX/petitplanet-resource-map@main/update.json";
+            "https://cdn.jsdelivr.net/gh/neko520nya/neko-map@main/update.json";
         private const string ManifestFastly =
-            "https://fastly.jsdelivr.net/gh/WeskNissenFOX/petitplanet-resource-map@main/update.json";
+            "https://fastly.jsdelivr.net/gh/neko520nya/neko-map@main/update.json";
         private const string ManifestGitHubRaw =
-            "https://raw.githubusercontent.com/WeskNissenFOX/petitplanet-resource-map/main/update.json";
+            "https://raw.githubusercontent.com/neko520nya/neko-map/main/update.json";
 
         public static string CurrentVersion
         {
@@ -99,7 +99,7 @@ namespace ResourceMapLauncher
         {
             using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) })
             {
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("PetitPlanetResourceMapLauncher");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("NekoMapLauncher");
                 http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
 
                 // Notification-only Cloudflare proxy comes first. It serves
@@ -135,7 +135,7 @@ namespace ResourceMapLauncher
                                 !string.IsNullOrWhiteSpace(a.BrowserDownloadUrl) &&
                                 (a.Name ?? "").EndsWith(".zip", StringComparison.OrdinalIgnoreCase));
                         return BuildInfo(release.TagName!, release.Name, release.Body ?? "",
-                            release.HtmlUrl ?? "https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest",
+                            release.HtmlUrl ?? "https://github.com/neko520nya/neko-map/releases/latest",
                             asset?.BrowserDownloadUrl ?? "");
                     }
                 }
@@ -190,7 +190,7 @@ namespace ResourceMapLauncher
                     string title = (string?)entry.Element(ns + "title") ?? "";
                     var links = entry.Elements(ns + "link").ToList();
                     string htmlUrl = (string?)links.FirstOrDefault(e => (string?)e.Attribute("rel") == "alternate")
-                        ?.Attribute("href") ?? "https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest";
+                        ?.Attribute("href") ?? "https://github.com/neko520nya/neko-map/releases/latest";
                     var tagMatch = Regex.Match(htmlUrl, @"/releases/tag/([^/?#]+)");
                     var tag = tagMatch.Success ? tagMatch.Groups[1].Value : title.Trim();
                     if (string.IsNullOrWhiteSpace(tag)) return null;
@@ -202,8 +202,8 @@ namespace ResourceMapLauncher
                     body = Regex.Replace(body, @"</h[1-6]\s*>", "\n", RegexOptions.IgnoreCase);
                     body = Regex.Replace(body, @"<[^>]+>", "");
                     body = WebUtility.HtmlDecode(body).Trim();
-                    var assetName = "PetitPlanet-Resource-Map-" + tag + "-windows-x64.zip";
-                    var assetUrl = "https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/download/"
+                    var assetName = "Neko-Map-" + tag + "-windows-x64.zip";
+                    var assetUrl = "https://github.com/neko520nya/neko-map/releases/download/"
                                    + Uri.EscapeDataString(tag) + "/" + Uri.EscapeDataString(assetName);
                     return BuildInfo(tag, title, body, htmlUrl, assetUrl);
                 }
@@ -246,7 +246,7 @@ namespace ResourceMapLauncher
                             Name = string.IsNullOrWhiteSpace(m.Name) ? m.Version!.Trim() : m.Name!,
                             Notes = m.Notes ?? "",
                             Summary = summary,
-                            HtmlUrl = m.HtmlUrl ?? "https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest",
+                            HtmlUrl = m.HtmlUrl ?? "https://github.com/neko520nya/neko-map/releases/latest",
                             AssetUrl = m.DownloadUrl ?? "",
                             LanzouUrl = m.LanzouUrl ?? "",
                             LanzouPassword = m.LanzouPassword ?? ""

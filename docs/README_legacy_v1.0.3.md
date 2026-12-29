@@ -2,7 +2,7 @@
 
 ## 下载与更新（当前 v1.0.3）
 
-- GitHub Release：https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/tag/v1.0.3
+- GitHub Release：https://github.com/neko520nya/neko-map/releases/tag/v1.0.3
 - 蓝奏云备用：https://wwapd.lanzn.com/iwZeo4k7cz4d 密码：hgbq
 - 更新说明：见仓库 `RELEASE_NOTES.md`
 - 更新检查优先走 Cloudflare 通知；Cloudflare 只提供 `update.json`，不代理 ZIP。

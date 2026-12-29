@@ -1,6 +1,6 @@
 // Generated from the launcher XAML color palette. Each entry gets a light/dark
 // pair of brushes under the keys B_/T_/E_ by ThemeManager.
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public static partial class ThemeManager
     {

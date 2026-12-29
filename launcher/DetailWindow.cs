@@ -5,13 +5,13 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public class DetailWindow : Window
     {
         public DetailWindow(string title, string kicker, ImageSource? icon, IEnumerable<(string key, string value)> rows)
         {
-            Title = title + " · 星布谷地资源地图";
+            Title = title + " · Neko地图";
             Width = 660; Height = 560;
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
             ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;

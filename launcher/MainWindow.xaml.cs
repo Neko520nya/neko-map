@@ -23,12 +23,12 @@ using System.Windows.Threading;
 using Drawing = System.Drawing;
 using Forms = System.Windows.Forms;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class MainWindow : Window
     {
         private const string BaseUrl = "http://127.0.0.1:8791";
-        private const string GithubUrl = "https://github.com/WeskNissenFOX/petitplanet-resource-map";
+        private const string GithubUrl = "https://github.com/neko520nya/neko-map";
         private const string AfdianUrl = "https://afdian.com/a/WNF074";
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -116,6 +116,8 @@ namespace ResourceMapLauncher
             InitializeComponent();
             WindowFrame.AddRoundedFrame(this, Root, "E_D9C7A5");
             _root = FindRoot();
+            LauncherSettings.Load();
+            ApplyLanScopeText();
             AppendLog("启动器启动 root=" + _root + " version=v1.1.2");
             _gameProfile = ReadGameProfile();
             ApplyGameProfileUI();
@@ -696,9 +698,9 @@ namespace ResourceMapLauncher
                 if (Directory.Exists(extract)) Directory.Delete(extract, true);
                 Directory.CreateDirectory(extract);
                 ZipFile.ExtractToDirectory(zipPath, extract);
-                var newExe = Path.Combine(extract, "PetitPlanetMap.exe");
+                var newExe = Path.Combine(extract, "NekoMap.exe");
                 if (!File.Exists(newExe))
-                    newExe = Path.Combine(extract, "星布谷地资源地图.exe");
+                    newExe = Path.Combine(extract, "Neko地图.exe");
                 if (!File.Exists(newExe))
                     throw new InvalidOperationException("更新包内没有找到启动器，无法自动安装");
 
@@ -707,8 +709,8 @@ namespace ResourceMapLauncher
 
                 // Prefer the ASCII entry executable after the update. A Chinese
                 // exe filename can fail to start on some Windows 11 machines.
-                var exe = Path.Combine(_root, "PetitPlanetMap.exe");
-                if (!File.Exists(exe) && !File.Exists(Path.Combine(extract, "PetitPlanetMap.exe")))
+                var exe = Path.Combine(_root, "NekoMap.exe");
+                if (!File.Exists(exe) && !File.Exists(Path.Combine(extract, "NekoMap.exe")))
                     exe = Process.GetCurrentProcess().MainModule!.FileName;
                 var oldPid = Process.GetCurrentProcess().Id;
                 var script = Path.Combine(tempRoot, "apply-update.ps1");
@@ -961,7 +963,7 @@ namespace ResourceMapLauncher
                 _trayIcon = new Forms.NotifyIcon
                 {
                     Icon = icon,
-                    Text = "星布谷地资源地图",
+                    Text = "Neko地图",
                     Visible = true
                 };
                 _trayIcon.DoubleClick += (_, __) => Dispatcher.InvokeAsync(RestoreFromTray);
@@ -1040,7 +1042,7 @@ namespace ResourceMapLauncher
                 return;
             }
             var win = new SettingsWindow(ShowAnnouncement, () => _ = CheckForUpdatesAsync(false), OpenHotkeySettings,
-                OpenLogFile, () => _ = ExportDiagnosticsAsync());
+                OpenLogFile, () => _ = ExportDiagnosticsAsync(), OnLanAccessChanged);
             _settings = win;
             try
             {
@@ -1273,17 +1275,83 @@ namespace ResourceMapLauncher
 
         private bool ConfirmStartupWarning()
         {
+            if (LauncherSettings.StartupWarningAcknowledged) return true;
             if (_startupWarningOpen) return false;
             _startupWarningOpen = true;
             try
             {
                 var win = new StartupWarningWindow();
                 if (IsVisible) win.Owner = this;
-                return win.ShowDialog() == true;
+                var accepted = win.ShowDialog() == true;
+                if (accepted)
+                {
+                    LauncherSettings.StartupWarningAcknowledged = true;
+                    LauncherSettings.Save();
+                }
+                return accepted;
             }
             finally
             {
                 _startupWarningOpen = false;
+            }
+        }
+
+        private void ApplyLanScopeText()
+        {
+            if (LanScopeText == null) return;
+            var lan = LauncherSettings.LanAccess;
+            LanScopeText.Text = lan ? "局域网可访问" : "仅本机可访问";
+            if (LanBanner != null)
+                LanBanner.Visibility = lan ? Visibility.Visible : Visibility.Collapsed;
+            if (LanAddressText != null && lan)
+            {
+                var addrs = GetLanAddresses();
+                LanAddressText.Text = addrs.Count == 0
+                    ? "未检测到局域网地址（请检查网络连接）"
+                    : string.Join("   ", addrs.Select(a => "http://" + a + ":8791"));
+            }
+        }
+
+        private static List<string> GetLanAddresses()
+        {
+            var list = new List<string>();
+            try
+            {
+                foreach (var ni in System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces())
+                {
+                    if (ni.OperationalStatus != System.Net.NetworkInformation.OperationalStatus.Up) continue;
+                    if (ni.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Loopback) continue;
+                    foreach (var ua in ni.GetIPProperties().UnicastAddresses)
+                    {
+                        if (ua.Address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) continue;
+                        var s = ua.Address.ToString();
+                        if (s.StartsWith("169.254.") || s.StartsWith("127.")) continue;
+                        if (!list.Contains(s)) list.Add(s);
+                    }
+                }
+            }
+            catch { }
+            return list;
+        }
+
+        private void OnLanAccessChanged()
+        {
+            ApplyLanScopeText();
+            AppendLog("局域网访问：" + (LauncherSettings.LanAccess ? "已开启" : "已关闭"));
+            if (_serviceState == ServiceState.Running)
+                _ = RestartServiceForLanChangeAsync();
+        }
+
+        private async Task RestartServiceForLanChangeAsync()
+        {
+            try
+            {
+                await StopServiceAsync();
+                await StartServiceAsync();
+            }
+            catch (Exception ex)
+            {
+                AppendLog("切换局域网访问后重启服务失败：" + ex.Message);
             }
         }
 
@@ -1330,9 +1398,10 @@ namespace ResourceMapLauncher
                 };
                 psi.EnvironmentVariables["PYTHONUTF8"] = "1";
                 psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+                psi.EnvironmentVariables["NEKO_MAP_HOST"] = LauncherSettings.LanAccess ? "0.0.0.0" : "127.0.0.1";
 
                 var process = new Process { StartInfo = psi, EnableRaisingEvents = true };
-                AppendLog("启动本地服务：" + python + " -X utf8 snapshot_server.py 8791");
+                AppendLog("启动本地服务：" + python + " -X utf8 snapshot_server.py 8791 host=" + (LauncherSettings.LanAccess ? "0.0.0.0" : "127.0.0.1"));
                 process.OutputDataReceived += (_, args) => { if (args.Data != null) AppendLog("PY " + args.Data); };
                 process.ErrorDataReceived += (_, args) => { if (args.Data != null) AppendLog("PY-ERR " + args.Data); };
                 process.Start();
@@ -1453,7 +1522,7 @@ namespace ResourceMapLauncher
             {
                 var result = MessageBox.Show(this,
                     "退出软件会停止本地地图服务，浏览器中的地图页面将失效。\n\n确定退出吗？",
-                    "退出星布谷地资源地图", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    "退出Neko地图", MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result != MessageBoxResult.Yes) return;
             }
             await ExitWithoutPromptAsync();
@@ -1584,7 +1653,7 @@ namespace ResourceMapLauncher
     }
 }
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     [DataContract]
     public class AutoStatusDto
@@ -1597,7 +1666,7 @@ namespace ResourceMapLauncher
     }
 }
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     [DataContract]
     public class SnapshotStatusDto

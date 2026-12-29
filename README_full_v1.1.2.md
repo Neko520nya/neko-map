@@ -1,4 +1,4 @@
-# 星布谷地资源地图 · v1.1.2 完整包
+# Neko地图 · v1.1.2 完整包
 
 > **重要风险提示**
 >
@@ -10,14 +10,14 @@
 
 <div align="center">
 
-[![Release](https://img.shields.io/github/v/release/WeskNissenFOX/petitplanet-resource-map?style=flat-square&label=Release)](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest)
-[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue?style=flat-square)](https://github.com/WeskNissenFOX/petitplanet-resource-map/blob/main/LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/WeskNissenFOX/petitplanet-resource-map/total?style=flat-square&label=Downloads)](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases)
+[![Release](https://img.shields.io/github/v/release/neko520nya/neko-map?style=flat-square&label=Release)](https://github.com/neko520nya/neko-map/releases/latest)
+[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue?style=flat-square)](https://github.com/neko520nya/neko-map/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/neko520nya/neko-map/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/neko520nya/neko-map/total?style=flat-square&label=Downloads)](https://github.com/neko520nya/neko-map/releases)
 
 </div>
 
-一个本地运行的星布谷地资源地图：通过 Windows PSS 外部快照读取当前游戏世界，在浏览器里查看地形、3D 模型、植被、矿石、建筑、家具、玩家和其他实体。**不注入 DLL、不写游戏内存、不修改游戏文件。**
+一个本地运行的Neko地图：通过 Windows PSS 外部快照读取当前游戏世界，在浏览器里查看地形、3D 模型、植被、矿石、建筑、家具、玩家和其他实体。**不注入 DLL、不写游戏内存、不修改游戏文件。**
 
 本项目为独立工具，与游戏官方无关联。
 
@@ -25,13 +25,13 @@
 
 > **开发中声明**：本软件仍在持续完善中，可能存在任何形式的 Bug、卡顿或数据识别错误；欢迎反馈或提交问题，敬请谅解。
 
-> **第三方自动化工具风险提示**：今日 MaaPetit 项目部分用户，与其它自动化项目，因游戏官方对自动化脚本工具的处理而收到警告邮件，与本项目工具无关。但使用前仍需注意，在游玩时使用由第三方开发的软件会对您的账号安全带来风险和影响，请您自行分辨风险。
+> **第三方自动化工具风险提示**：今日 同类自动化项目部分用户，与其它自动化项目，因游戏官方对自动化脚本工具的处理而收到警告邮件，与本项目工具无关。但使用前仍需注意，在游玩时使用由第三方开发的软件会对您的账号安全带来风险和影响，请您自行分辨风险。
 
 ## 网络行为与隐私说明
 
 - 本软件只在本地 `127.0.0.1` 提供地图页面和接口，不上传遥测数据，不批量扫描其他进程，也不收集或上传其他进程的代码、结构或特征信息。
 - 启动器只在检查更新时读取固定地址中的 `update.json` 或版本信息：GitHub、jsDelivr、`raw.githubusercontent.com`，以及本项目私有的更新域名。
-- `840746612.xyz` 与 `dl.840746612.xyz` **仅用于云更新通知**：域名由项目作者私人持有，更新清单托管/代理在 Cloudflare 上，目的是让国内用户在无法直连 GitHub 时也能拉取更新信息。该域名只提供更新元数据，不代理 ZIP 下载，也不接收或上传用户本地数据。
+- `neko520nya.invalid` 与 `dl.neko520nya.invalid` **仅用于云更新通知**：域名由项目作者私人持有，更新清单托管/代理在 Cloudflare 上，目的是让国内用户在无法直连 GitHub 时也能拉取更新信息。该域名只提供更新元数据，不代理 ZIP 下载，也不接收或上传用户本地数据。
 - 游戏进程识别仅用于 `PetitPlanet` 的本地 PSS 快照；本软件不会批量枚举或分析其他进程。
 
 ## AI 协作协议 v1（强制静默先读：先完全理解，再修改）
@@ -115,13 +115,13 @@
 仅在暂时无法自行提取时，才考虑从 v1.0.6.3 完整包中临时复用：
 
 ```text
-PetitPlanet-Resource-Map-v1.0.6.3-windows-x64.zip
+Neko-Map-v1.0.6.3-windows-x64.zip
 └─ icons/
    ├─ *.png                （3932 个 PNG 图标）
    └─ manifest.json
 ```
 
-把 `icons/` 整个目录复制到本包根目录，与 `PetitPlanetMap.exe` 同级。
+把 `icons/` 整个目录复制到本包根目录，与 `NekoMap.exe` 同级。
 
 但请注意：**从旧版复制存在一定程度的不可靠性，不推荐作为长期方案**。旧版的图标可能缺少当前版本新增的物品/生物，文件名、映射或图标质量可能已经过时，部分图标可能无法与当前游戏数据对应。出现缺图标或错图标时，请以自行从当前游戏资源提取的结果为准；v1.0.6.3 的图标只建议作为临时补充。
 
@@ -224,7 +224,7 @@ v1.0.6.3 及之前版本不受影响，也不再对这些旧版本进行维护�
 - 修复关闭工具箱时主窗口被最小化的问题；
 - 其他界面与稳定性优化。
 
-完整版本历史见 [GitHub Releases](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases)。
+完整版本历史见 [GitHub Releases](https://github.com/neko520nya/neko-map/releases)。
 
 ## 核心功能
 
@@ -249,7 +249,7 @@ v1.0.6.3 及之前版本不受影响，也不再对这些旧版本进行维护�
 
 ## 下载
 
-- [GitHub Releases（推荐，含源码与校验值）](https://github.com/WeskNissenFOX/petitplanet-resource-map/releases/latest)
+- [GitHub Releases（推荐，含源码与校验值）](https://github.com/neko520nya/neko-map/releases/latest)
 - 蓝奏云备用下载：https://wwapd.lanzn.com/iU0n54kfa5xi 密码：ddez
 
 蓝奏云文件与 GitHub Release ZIP 相同；SHA256 请以 GitHub Release 说明和 Release 附件中的 `SHA256.txt` 为准。如不一致，请使用 GitHub Release。
@@ -272,13 +272,13 @@ v1.0.6.3 及之前版本不受影响，也不再对这些旧版本进行维护�
 ## 启动
 
 1. 解压下载的压缩包；
-2. 双击 **`PetitPlanetMap.exe`**（英文文件名；部分 Windows 11 机器无法启动中文文件名的 WPF 程序）；
+2. 双击 **`NekoMap.exe`**（英文文件名；部分 Windows 11 机器无法启动中文文件名的 WPF 程序）；
 3. 软件启动后弹出使用公告，但不会自动启动本地服务；
 4. 点击“启动服务”，阅读风险提示并点击“继续启动”；
 5. 服务启动后点击“打开资源地图”在浏览器中打开；
 6. 点击 **单次抓取** 获取当前地图；也可以使用 **持续抓取**。
 
-包内同时保留 `星布谷地资源地图.exe` 兼容旧版自动更新；如果这个中文文件名在你的机器上打不开，请使用 `PetitPlanetMap.exe`。
+包内同时保留 `Neko地图.exe` 兼容旧版自动更新；如果这个中文文件名在你的机器上打不开，请使用 `NekoMap.exe`。
 
 首次打开时页面是空的：发布包不携带作者的地形、实体或快照缓存，每个人的星球地图不同，必须先抓取一次当前账号所在的世界。
 
@@ -286,7 +286,7 @@ v1.0.6.3 及之前版本不受影响，也不再对这些旧版本进行维护�
 
 ### 为什么入口程序改用英文文件名
 
-旧版入口 `星布谷地资源地图.exe` 使用非 ASCII 文件名。WPF/.NET Framework 在部分 Windows 11 机器上会在创建主窗口前失败（表现为双击无反应，目录仍为中文时也可能出现）。将入口 exe 改为 `PetitPlanetMap.exe` 可避开该问题；程序界面与窗口标题仍为中文。包内保留的 `星布谷地资源地图.exe` 仅用于兼容 1.0.5 的自动更新，遇到打不开时请改用英文入口。
+旧版入口 `Neko地图.exe` 使用非 ASCII 文件名。WPF/.NET Framework 在部分 Windows 11 机器上会在创建主窗口前失败（表现为双击无反应，目录仍为中文时也可能出现）。将入口 exe 改为 `NekoMap.exe` 可避开该问题；程序界面与窗口标题仍为中文。包内保留的 `Neko地图.exe` 仅用于兼容 1.0.5 的自动更新，遇到打不开时请改用英文入口。
 
 ## 地形渲染风格
 
@@ -370,7 +370,7 @@ v1.0.6.3 及之前版本不受影响，也不再对这些旧版本进行维护�
 
 ## 反馈与贡献
 
-- 问题反馈请使用 [GitHub Issues](https://github.com/WeskNissenFOX/petitplanet-resource-map/issues)；
+- 问题反馈请使用 [GitHub Issues](https://github.com/neko520nya/neko-map/issues)；
 - 交流 QQ 群：`643227695`（仅交流；问题反馈优先 GitHub Issues）；
 - 提交问题时不要附带个人 UID、昵称、其他玩家信息、完整抓取数据或未脱敏截图；
 - 欢迎提交 Bug、兼容性问题和文档修正。

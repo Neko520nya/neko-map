@@ -14,7 +14,7 @@ import snapshot_server as server
 
 class ErrorCategoryTests(unittest.TestCase):
     def test_diagnostic_version_matches_launcher(self):
-        project = Path(__file__).resolve().parents[1] / "launcher" / "ResourceMapLauncher.csproj"
+        project = Path(__file__).resolve().parents[1] / "launcher" / "NekoMapLauncher.csproj"
         self.assertEqual(diag.APP_VERSION, "v" + ET.parse(project).findtext(".//Version"))
 
     def test_error_namespace_and_legacy_kind(self):

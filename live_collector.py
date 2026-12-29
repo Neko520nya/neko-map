@@ -1524,9 +1524,10 @@ class Collector:
             def log_message(self, fmt, *args):
                 pass
 
-        self.http_server = ThreadingHTTPServer(("127.0.0.1", self.http_port), Handler)
+        live_host = (os.environ.get("NEKO_MAP_HOST") or "127.0.0.1").strip() or "127.0.0.1"
+        self.http_server = ThreadingHTTPServer((live_host, self.http_port), Handler)
         threading.Thread(target=self.http_server.serve_forever, daemon=True).start()
-        print(f"[{iso_now()}] live map: http://127.0.0.1:{self.http_port}/", flush=True)
+        print(f"[{iso_now()}] live map: http://{live_host}:{self.http_port}/", flush=True)
 
     def rebind_world(self, reason="stale world"):
         """Map switch: rediscover the current world and rewrite the terrain.

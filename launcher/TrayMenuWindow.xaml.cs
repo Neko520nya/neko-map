@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class TrayMenuWindow : Window
     {

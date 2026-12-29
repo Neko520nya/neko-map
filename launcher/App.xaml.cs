@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Windows;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class App : Application
     {
@@ -32,10 +32,10 @@ namespace ResourceMapLauncher
             };
             try
             {
-                _instanceMutex = new Mutex(true, "PetitPlanetResourceMapLauncher_SingleInstance", out var createdNew);
+                _instanceMutex = new Mutex(true, "NekoMapLauncher_SingleInstance", out var createdNew);
                 if (!createdNew)
                 {
-                    MessageBox.Show("星布谷地资源地图已经在运行。\n\n请切换到已经打开的窗口；如果要重新启动，请先在旧窗口中退出软件。", "资源地图", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Neko地图已经在运行。\n\n请切换到已经打开的窗口；如果要重新启动，请先在旧窗口中退出软件。", "资源地图", MessageBoxButton.OK, MessageBoxImage.Information);
                     Shutdown();
                     return;
                 }

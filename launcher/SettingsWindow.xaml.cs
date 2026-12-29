@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class SettingsWindow : Window
     {
@@ -12,8 +12,9 @@ namespace ResourceMapLauncher
         private readonly Action _showHotkeys;
         private readonly Action _openLog;
         private readonly Action _exportDiagnostics;
+        private readonly Action? _lanAccessChanged;
 
-        public SettingsWindow(Action showAnnouncement, Action checkUpdate, Action showHotkeys, Action openLog, Action exportDiagnostics)
+        public SettingsWindow(Action showAnnouncement, Action checkUpdate, Action showHotkeys, Action openLog, Action exportDiagnostics, Action? lanAccessChanged = null)
         {
             InitializeComponent();
             WindowFrame.AddRoundedFrame(this, Root, "E_DCC9A7");
@@ -22,6 +23,9 @@ namespace ResourceMapLauncher
             _showHotkeys = showHotkeys;
             _openLog = openLog;
             _exportDiagnostics = exportDiagnostics;
+            _lanAccessChanged = lanAccessChanged;
+            LauncherSettings.EnsureLoaded();
+            LanButton.Content = LauncherSettings.LanAccess ? "已开启" : "已关闭";
         }
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -47,5 +51,14 @@ namespace ResourceMapLauncher
         private void Hotkey_Click(object sender, RoutedEventArgs e) => _showHotkeys?.Invoke();
         private void Log_Click(object sender, RoutedEventArgs e) => _openLog?.Invoke();
         private void Diagnostics_Click(object sender, RoutedEventArgs e) => _exportDiagnostics?.Invoke();
+
+        private void Lan_Click(object sender, RoutedEventArgs e)
+        {
+            LauncherSettings.EnsureLoaded();
+            LauncherSettings.LanAccess = !LauncherSettings.LanAccess;
+            LauncherSettings.Save();
+            LanButton.Content = LauncherSettings.LanAccess ? "已开启" : "已关闭";
+            _lanAccessChanged?.Invoke();
+        }
     }
 }

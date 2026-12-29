@@ -1090,7 +1090,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8791
-    server = QuietHTTPServer(("127.0.0.1", port), Handler)
+    host = (os.environ.get("NEKO_MAP_HOST") or "127.0.0.1").strip() or "127.0.0.1"
+    server = QuietHTTPServer((host, port), Handler)
     _cleanup_stale_state_files()
-    print(f"PetitPlanet snapshot map: http://127.0.0.1:{port}/", flush=True)
+    print(f"PetitPlanet snapshot map: http://{host}:{port}/", flush=True)
     server.serve_forever()

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     /// <summary>Small dependency-free JSON reader for diagnostic reports.</summary>
     internal static class MiniJson

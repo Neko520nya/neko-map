@@ -10,7 +10,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using System.Windows.Media;
 
-namespace ResourceMapLauncher
+namespace NekoMapLauncher
 {
     public partial class UpdateWindow : Window
     {
@@ -164,7 +164,7 @@ namespace ResourceMapLauncher
                            Timeout = Timeout.InfiniteTimeSpan
                        })
                 {
-                    http.DefaultRequestHeaders.UserAgent.ParseAdd("PetitPlanetResourceMapLauncher");
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("NekoMapLauncher");
                     using (var req = new HttpRequestMessage(HttpMethod.Get, _downloadUrl))
                     using (var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, _cts.Token))
                     {
